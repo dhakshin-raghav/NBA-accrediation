@@ -12,7 +12,7 @@ interface Event {
   event_category: string;
   other_event_please_specify: string | null;
   certificate_document_proof: string;
-  upload_image_photo_geotag: string;
+  upload_image_photo_geotag: string | null;
   orginaldocument_name: string | null;
   attested_document_name: string | null;
   iqac_verification: string;
@@ -27,10 +27,14 @@ export default function EventsAttended() {
   const [events, setEvents] = useState<Event[]>([]);
 
   useEffect(() => {
-    // Load data from JSON file
-    const loadedEvents = eventsData as Event[];
-    // Take first 50 records for better performance and display
-    setEvents(loadedEvents.slice(0, 50));
+    // Normalize property name from "upload_image/photo/geotag" → upload_image_photo_geotag
+    const normalizedEvents = (eventsData as any[]).map((event) => ({
+      ...event,
+      upload_image_photo_geotag: event["upload_image/photo/geotag"] ?? null,
+    })) as Event[];
+
+    // Take first 50 records for better performance
+    setEvents(normalizedEvents.slice(0, 50));
   }, []);
 
   return (
@@ -90,28 +94,32 @@ export default function EventsAttended() {
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <span className={`px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${
-                        event.event_category === 'Conference'
-                          ? 'bg-purple-100 text-purple-800'
-                          : event.event_category === 'Workshop'
-                          ? 'bg-blue-100 text-blue-800'
-                          : event.event_category === 'Seminar'
-                          ? 'bg-green-100 text-green-800'
-                          : event.event_category === 'FDP'
-                          ? 'bg-indigo-100 text-indigo-800'
-                          : 'bg-amber-100 text-amber-800'
-                      }`}>
+                      <span
+                        className={`px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${
+                          event.event_category === 'Conference'
+                            ? 'bg-purple-100 text-purple-800'
+                            : event.event_category === 'Workshop'
+                            ? 'bg-blue-100 text-blue-800'
+                            : event.event_category === 'Seminar'
+                            ? 'bg-green-100 text-green-800'
+                            : event.event_category === 'FDP'
+                            ? 'bg-indigo-100 text-indigo-800'
+                            : 'bg-amber-100 text-amber-800'
+                        }`}
+                      >
                         {event.event_category}
                       </span>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <span className={`px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${
-                        event.iqac_verification === 'Approved'
-                          ? 'bg-green-100 text-green-800'
-                          : event.iqac_verification === 'Pending'
-                          ? 'bg-yellow-100 text-yellow-800'
-                          : 'bg-red-100 text-red-800'
-                      }`}>
+                      <span
+                        className={`px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${
+                          event.iqac_verification === 'Approved'
+                            ? 'bg-green-100 text-green-800'
+                            : event.iqac_verification === 'Pending'
+                            ? 'bg-yellow-100 text-yellow-800'
+                            : 'bg-red-100 text-red-800'
+                        }`}
+                      >
                         {event.iqac_verification}
                       </span>
                     </td>
@@ -138,7 +146,7 @@ export default function EventsAttended() {
         </div>
 
         <div className="mt-6 text-sm text-slate-500">
-          Showing {events.length} of {(eventsData as Event[]).length} total events
+          Showing {events.length} of {(eventsData as any[]).length} total events
         </div>
       </div>
     </div>
