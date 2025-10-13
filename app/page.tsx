@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BookOpen, FileText, Calendar } from 'lucide-react';
+import { BookOpen, FileText, Calendar, BarChart3 } from 'lucide-react';
 
 export default function Home() {
   return (
@@ -15,7 +15,21 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+          <Link href="/dashboard">
+            <div className="group bg-white rounded-lg shadow-md hover:shadow-xl transition-all duration-300 p-8 cursor-pointer border border-slate-200 hover:border-slate-300">
+              <div className="flex items-center justify-center w-14 h-14 bg-purple-100 rounded-lg mb-6 group-hover:bg-purple-200 transition-colors">
+                <BarChart3 className="w-7 h-7 text-purple-600" />
+              </div>
+              <h2 className="text-xl font-semibold text-slate-900 mb-3">
+                Analytics Dashboard
+              </h2>
+              <p className="text-slate-600 text-sm leading-relaxed">
+                Comprehensive analytics and visualizations of student activities and achievements.
+              </p>
+            </div>
+          </Link>
+
           <Link href="/online-courses">
             <div className="group bg-white rounded-lg shadow-md hover:shadow-xl transition-all duration-300 p-8 cursor-pointer border border-slate-200 hover:border-slate-300">
               <div className="flex items-center justify-center w-14 h-14 bg-blue-100 rounded-lg mb-6 group-hover:bg-blue-200 transition-colors">
