@@ -4,86 +4,33 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 
+import eventsData from '@/data/mock/student-events-attended.json';
+
 interface Event {
   id: number;
-  eventName: string;
-  type: string;
-  faculty: string;
-  location: string;
-  date: string;
-  duration: string;
+  student: string;
+  event_category: string;
+  other_event_please_specify: string | null;
+  certificate_document_proof: string;
+  upload_image_photo_geotag: string;
+  orginaldocument_name: string | null;
+  attested_document_name: string | null;
+  iqac_verification: string;
+  remarks: string | null;
+  parental_department: string | null;
+  other_department: string | null;
+  created_date: string;
+  updated_date: string;
 }
 
 export default function EventsAttended() {
   const [events, setEvents] = useState<Event[]>([]);
 
   useEffect(() => {
-    const mockEvents: Event[] = [
-      {
-        id: 1,
-        eventName: 'International Conference on Machine Learning (ICML 2024)',
-        type: 'Conference',
-        faculty: 'Dr. Rajesh Kumar',
-        location: 'Vienna, Austria',
-        date: 'Jul 21-27, 2024',
-        duration: '7 days'
-      },
-      {
-        id: 2,
-        eventName: 'Workshop on AI Ethics and Governance',
-        type: 'Workshop',
-        faculty: 'Prof. Anita Sharma',
-        location: 'Bangalore, India',
-        date: 'Aug 15-16, 2024',
-        duration: '2 days'
-      },
-      {
-        id: 3,
-        eventName: 'IEEE Cloud Computing Summit',
-        type: 'Conference',
-        faculty: 'Dr. Vikram Singh',
-        location: 'San Francisco, USA',
-        date: 'Sep 10-13, 2024',
-        duration: '4 days'
-      },
-      {
-        id: 4,
-        eventName: 'Faculty Development Program on Deep Learning',
-        type: 'FDP',
-        faculty: 'Prof. Meena Patel',
-        location: 'IIT Delhi, India',
-        date: 'Jun 5-9, 2024',
-        duration: '5 days'
-      },
-      {
-        id: 5,
-        eventName: 'Blockchain Technology and Applications Seminar',
-        type: 'Seminar',
-        faculty: 'Dr. Arun Verma',
-        location: 'Mumbai, India',
-        date: 'May 20, 2024',
-        duration: '1 day'
-      },
-      {
-        id: 6,
-        eventName: 'ACM SIGCHI Conference on Human Factors',
-        type: 'Conference',
-        faculty: 'Prof. Anita Sharma',
-        location: 'Honolulu, USA',
-        date: 'Apr 27 - May 2, 2024',
-        duration: '6 days'
-      },
-      {
-        id: 7,
-        eventName: 'Data Science and Analytics Workshop',
-        type: 'Workshop',
-        faculty: 'Dr. Rajesh Kumar',
-        location: 'Pune, India',
-        date: 'Oct 8-9, 2024',
-        duration: '2 days'
-      }
-    ];
-    setEvents(mockEvents);
+    // Load data from JSON file
+    const loadedEvents = eventsData as Event[];
+    // Take first 50 records for better performance and display
+    setEvents(loadedEvents.slice(0, 50));
   }, []);
 
   return (
@@ -99,10 +46,10 @@ export default function EventsAttended() {
           </Link>
 
           <h1 className="text-3xl font-bold text-slate-900 mb-2">
-            Events Attended
+            Student Events Attended
           </h1>
           <p className="text-slate-600">
-            Professional development activities, conferences, and workshops attended by faculty
+            Professional development activities, conferences, and workshops attended by students
           </p>
         </div>
 
@@ -112,22 +59,22 @@ export default function EventsAttended() {
               <thead className="bg-slate-100">
                 <tr>
                   <th className="px-6 py-4 text-left text-xs font-semibold text-slate-700 uppercase tracking-wider">
-                    Event Name
+                    Student
                   </th>
                   <th className="px-6 py-4 text-left text-xs font-semibold text-slate-700 uppercase tracking-wider">
-                    Type
+                    Event Category
                   </th>
                   <th className="px-6 py-4 text-left text-xs font-semibold text-slate-700 uppercase tracking-wider">
-                    Faculty
+                    Verification Status
                   </th>
                   <th className="px-6 py-4 text-left text-xs font-semibold text-slate-700 uppercase tracking-wider">
-                    Location
+                    Created Date
                   </th>
                   <th className="px-6 py-4 text-left text-xs font-semibold text-slate-700 uppercase tracking-wider">
-                    Date
+                    Updated Date
                   </th>
                   <th className="px-6 py-4 text-left text-xs font-semibold text-slate-700 uppercase tracking-wider">
-                    Duration
+                    Remarks
                   </th>
                 </tr>
               </thead>
@@ -139,39 +86,49 @@ export default function EventsAttended() {
                   >
                     <td className="px-6 py-4">
                       <div className="text-sm font-medium text-slate-900 max-w-md">
-                        {event.eventName}
+                        {event.student}
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <span className={`px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${
-                        event.type === 'Conference'
+                        event.event_category === 'Conference'
                           ? 'bg-purple-100 text-purple-800'
-                          : event.type === 'Workshop'
+                          : event.event_category === 'Workshop'
                           ? 'bg-blue-100 text-blue-800'
-                          : event.type === 'FDP'
+                          : event.event_category === 'Seminar'
                           ? 'bg-green-100 text-green-800'
+                          : event.event_category === 'FDP'
+                          ? 'bg-indigo-100 text-indigo-800'
                           : 'bg-amber-100 text-amber-800'
                       }`}>
-                        {event.type}
+                        {event.event_category}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <span className={`px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${
+                        event.iqac_verification === 'Approved'
+                          ? 'bg-green-100 text-green-800'
+                          : event.iqac_verification === 'Pending'
+                          ? 'bg-yellow-100 text-yellow-800'
+                          : 'bg-red-100 text-red-800'
+                      }`}>
+                        {event.iqac_verification}
                       </span>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="text-sm text-slate-600">
-                        {event.faculty}
+                        {new Date(event.created_date).toLocaleDateString()}
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="text-sm text-slate-600">
-                        {event.location}
+                        {new Date(event.updated_date).toLocaleDateString()}
                       </div>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm text-slate-900">
-                        {event.date}
+                    <td className="px-6 py-4">
+                      <div className="text-sm text-slate-600 max-w-xs">
+                        {event.remarks || 'No remarks'}
                       </div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">
-                      {event.duration}
                     </td>
                   </tr>
                 ))}
@@ -181,7 +138,7 @@ export default function EventsAttended() {
         </div>
 
         <div className="mt-6 text-sm text-slate-500">
-          Showing {events.length} events
+          Showing {events.length} of {(eventsData as Event[]).length} total events
         </div>
       </div>
     </div>

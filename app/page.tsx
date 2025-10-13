@@ -53,7 +53,7 @@ export default function Home() {
                 Online Courses
               </h2>
               <p className="text-slate-600 text-sm leading-relaxed">
-                View and manage online course offerings, enrollments, and completion statistics.
+                View student online course enrollments, progress, and completion statistics.
               </p>
             </div>
           </Link>
@@ -67,7 +67,7 @@ export default function Home() {
                 Journal Publications
               </h2>
               <p className="text-slate-600 text-sm leading-relaxed">
-                Track faculty research publications, citations, and impact metrics.
+                Track student research publications, citations, and impact metrics.
               </p>
             </div>
           </Link>
@@ -81,7 +81,7 @@ export default function Home() {
                 Events Attended
               </h2>
               <p className="text-slate-600 text-sm leading-relaxed">
-                Record professional development activities, conferences, and workshops.
+                Track student participation in professional development activities and events.
               </p>
             </div>
           </Link>
