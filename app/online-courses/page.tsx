@@ -4,33 +4,68 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 
-import coursesData from '@/data/mock/student-online-courses.json';
-
 interface Course {
   id: number;
-  student_name: string;
-  student_register_no: string;
-  student_email: string;
-  semester: number;
-  year_of_study: string;
-  department: string;
-  name_of_the_course: string;
-  course_type: string;
-  marks_available_in_certificate: string;
-  percentage_obtained: number | null;
-  start_date: string;
-  end_date: string;
-  exam_date: string;
+  courseName: string;
+  platform: string;
+  instructor: string;
+  enrollments: number;
+  completionRate: string;
+  duration: string;
 }
 
 export default function OnlineCourses() {
   const [courses, setCourses] = useState<Course[]>([]);
 
   useEffect(() => {
-    // Load data from JSON file
-    const loadedCourses = coursesData as Course[];
-    // Take first 50 records for better performance and display
-    setCourses(loadedCourses.slice(0, 50));
+    const mockCourses: Course[] = [
+      {
+        id: 1,
+        courseName: 'Machine Learning Fundamentals',
+        platform: 'Coursera',
+        instructor: 'Dr. Rajesh Kumar',
+        enrollments: 142,
+        completionRate: '87%',
+        duration: '8 weeks'
+      },
+      {
+        id: 2,
+        courseName: 'Advanced Data Structures',
+        platform: 'NPTEL',
+        instructor: 'Prof. Anita Sharma',
+        enrollments: 98,
+        completionRate: '92%',
+        duration: '12 weeks'
+      },
+      {
+        id: 3,
+        courseName: 'Cloud Computing with AWS',
+        platform: 'edX',
+        instructor: 'Dr. Vikram Singh',
+        enrollments: 76,
+        completionRate: '78%',
+        duration: '6 weeks'
+      },
+      {
+        id: 4,
+        courseName: 'Deep Learning Specialization',
+        platform: 'Coursera',
+        instructor: 'Prof. Meena Patel',
+        enrollments: 134,
+        completionRate: '84%',
+        duration: '16 weeks'
+      },
+      {
+        id: 5,
+        courseName: 'Blockchain Technology',
+        platform: 'Udacity',
+        instructor: 'Dr. Arun Verma',
+        enrollments: 63,
+        completionRate: '81%',
+        duration: '10 weeks'
+      }
+    ];
+    setCourses(mockCourses);
   }, []);
 
   return (
@@ -46,10 +81,10 @@ export default function OnlineCourses() {
           </Link>
 
           <h1 className="text-3xl font-bold text-slate-900 mb-2">
-            Student Online Courses
+            Online Courses
           </h1>
           <p className="text-slate-600">
-            Online courses taken by students across different departments and academic years
+            Faculty-led online courses with enrollment and completion statistics
           </p>
         </div>
 
@@ -59,25 +94,22 @@ export default function OnlineCourses() {
               <thead className="bg-slate-100">
                 <tr>
                   <th className="px-6 py-4 text-left text-xs font-semibold text-slate-700 uppercase tracking-wider">
-                    Student Name
-                  </th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold text-slate-700 uppercase tracking-wider">
                     Course Name
                   </th>
                   <th className="px-6 py-4 text-left text-xs font-semibold text-slate-700 uppercase tracking-wider">
-                    Department
+                    Platform
                   </th>
                   <th className="px-6 py-4 text-left text-xs font-semibold text-slate-700 uppercase tracking-wider">
-                    Year of Study
+                    Instructor
                   </th>
                   <th className="px-6 py-4 text-left text-xs font-semibold text-slate-700 uppercase tracking-wider">
-                    Course Type
+                    Enrollments
                   </th>
                   <th className="px-6 py-4 text-left text-xs font-semibold text-slate-700 uppercase tracking-wider">
-                    Start Date
+                    Completion Rate
                   </th>
                   <th className="px-6 py-4 text-left text-xs font-semibold text-slate-700 uppercase tracking-wider">
-                    Percentage
+                    Duration
                   </th>
                 </tr>
               </thead>
@@ -89,47 +121,31 @@ export default function OnlineCourses() {
                   >
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="text-sm font-medium text-slate-900">
-                        {course.student_name}
-                      </div>
-                      <div className="text-xs text-slate-500">
-                        {course.student_register_no}
-                      </div>
-                    </td>
-                    <td className="px-6 py-4">
-                      <div className="text-sm text-slate-900 max-w-xs">
-                        {course.name_of_the_course}
+                        {course.courseName}
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <span className="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
-                        {course.department}
+                      <div className="text-sm text-slate-600">
+                        {course.platform}
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <div className="text-sm text-slate-600">
+                        {course.instructor}
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <div className="text-sm text-slate-900">
+                        {course.enrollments}
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <span className="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                        {course.completionRate}
                       </span>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm text-slate-600">
-                        {course.year_of_study}
-                      </div>
-                    </td>
-                    <td className="px-6 py-4">
-                      <div className="text-sm text-slate-600 max-w-xs">
-                        {course.course_type}
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm text-slate-600">
-                        {course.start_date}
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      {course.percentage_obtained ? (
-                        <span className="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
-                          {course.percentage_obtained}%
-                        </span>
-                      ) : (
-                        <span className="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">
-                          N/A
-                        </span>
-                      )}
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">
+                      {course.duration}
                     </td>
                   </tr>
                 ))}
@@ -139,7 +155,7 @@ export default function OnlineCourses() {
         </div>
 
         <div className="mt-6 text-sm text-slate-500">
-          Showing {courses.length} of {(coursesData as Course[]).length} total course enrollments
+          Showing {courses.length} courses
         </div>
       </div>
     </div>

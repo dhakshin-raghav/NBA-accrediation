@@ -4,39 +4,77 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 
-import publicationsData from '@/data/mock/student-journal-publications.json';
-
 interface Publication {
   id: number;
-  student_name: string;
-  student_register_number: string;
-  student_email: string;
-  student_department: string;
-  student_year_of_study: string;
-  paper_title: string;
-  author_name: string;
-  first_author: string;
-  number_of_students_involved: number;
-  number_of_faculty_involved: number;
-  position_of_student: number;
-  journal_name: string;
-  date_of_publication: string;
-  impact_factor: string;
-  citation_count?: number | null; // ✅ made optional
+  title: string;
+  authors: string;
+  journal: string;
+  year: number;
+  impactFactor: string;
+  citations: number;
 }
 
 export default function JournalPublications() {
   const [publications, setPublications] = useState<Publication[]>([]);
 
   useEffect(() => {
-    // Normalize data: ensure citation_count always exists
-    const normalizedPublications = (publicationsData as any[]).map((pub) => ({
-      ...pub,
-      citation_count: pub.citation_count ?? 0,
-    })) as Publication[];
-
-    // Take first 50 records for better performance
-    setPublications(normalizedPublications.slice(0, 50));
+    const mockPublications: Publication[] = [
+      {
+        id: 1,
+        title: 'Efficient Algorithms for Distributed Machine Learning',
+        authors: 'Kumar R., Sharma A., Patel M.',
+        journal: 'IEEE Transactions on Neural Networks',
+        year: 2024,
+        impactFactor: '8.45',
+        citations: 47
+      },
+      {
+        id: 2,
+        title: 'Blockchain-Based Secure Data Sharing in Healthcare',
+        authors: 'Verma A., Singh V.',
+        journal: 'Journal of Medical Systems',
+        year: 2023,
+        impactFactor: '5.12',
+        citations: 89
+      },
+      {
+        id: 3,
+        title: 'Deep Learning Approaches for Natural Language Processing',
+        authors: 'Patel M., Kumar R.',
+        journal: 'ACM Computing Surveys',
+        year: 2023,
+        impactFactor: '10.32',
+        citations: 156
+      },
+      {
+        id: 4,
+        title: 'Optimizing Cloud Resource Allocation with AI',
+        authors: 'Singh V., Sharma A., Verma A.',
+        journal: 'IEEE Cloud Computing',
+        year: 2024,
+        impactFactor: '6.78',
+        citations: 34
+      },
+      {
+        id: 5,
+        title: 'Graph Neural Networks for Social Network Analysis',
+        authors: 'Sharma A., Kumar R.',
+        journal: 'Nature Machine Intelligence',
+        year: 2023,
+        impactFactor: '15.46',
+        citations: 203
+      },
+      {
+        id: 6,
+        title: 'Quantum Computing Applications in Cryptography',
+        authors: 'Verma A., Patel M.',
+        journal: 'Quantum Information Processing',
+        year: 2024,
+        impactFactor: '4.23',
+        citations: 28
+      }
+    ];
+    setPublications(mockPublications);
   }, []);
 
   return (
@@ -52,10 +90,10 @@ export default function JournalPublications() {
           </Link>
 
           <h1 className="text-3xl font-bold text-slate-900 mb-2">
-            Student Journal Publications
+            Journal Publications
           </h1>
           <p className="text-slate-600">
-            Student research publications with impact metrics and citation data
+            Faculty research publications with impact metrics and citation data
           </p>
         </div>
 
@@ -65,19 +103,19 @@ export default function JournalPublications() {
               <thead className="bg-slate-100">
                 <tr>
                   <th className="px-6 py-4 text-left text-xs font-semibold text-slate-700 uppercase tracking-wider">
-                    Student Name
+                    Title
                   </th>
                   <th className="px-6 py-4 text-left text-xs font-semibold text-slate-700 uppercase tracking-wider">
-                    Paper Title
-                  </th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold text-slate-700 uppercase tracking-wider">
-                    Department
+                    Authors
                   </th>
                   <th className="px-6 py-4 text-left text-xs font-semibold text-slate-700 uppercase tracking-wider">
                     Journal
                   </th>
                   <th className="px-6 py-4 text-left text-xs font-semibold text-slate-700 uppercase tracking-wider">
-                    Publication Date
+                    Year
+                  </th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold text-slate-700 uppercase tracking-wider">
+                    Impact Factor
                   </th>
                   <th className="px-6 py-4 text-left text-xs font-semibold text-slate-700 uppercase tracking-wider">
                     Citations
@@ -90,37 +128,34 @@ export default function JournalPublications() {
                     key={pub.id}
                     className="hover:bg-slate-50 transition-colors"
                   >
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm font-medium text-slate-900">
-                        {pub.student_name}
-                      </div>
-                      <div className="text-xs text-slate-500">
-                        {pub.student_register_number}
-                      </div>
-                    </td>
                     <td className="px-6 py-4">
                       <div className="text-sm font-medium text-slate-900 max-w-md">
-                        {pub.paper_title}
+                        {pub.title}
                       </div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <span className="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
-                        {pub.student_department}
-                      </span>
                     </td>
                     <td className="px-6 py-4">
                       <div className="text-sm text-slate-600 max-w-xs">
-                        {pub.journal_name}
+                        {pub.authors}
+                      </div>
+                    </td>
+                    <td className="px-6 py-4">
+                      <div className="text-sm text-slate-600 max-w-xs">
+                        {pub.journal}
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm text-slate-600">
-                        {pub.date_of_publication}
+                      <div className="text-sm text-slate-900">
+                        {pub.year}
                       </div>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <span className="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
+                        {pub.impactFactor}
+                      </span>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="text-sm font-medium text-slate-900">
-                        {pub.citation_count ?? 0}
+                        {pub.citations}
                       </div>
                     </td>
                   </tr>
@@ -131,7 +166,7 @@ export default function JournalPublications() {
         </div>
 
         <div className="mt-6 text-sm text-slate-500">
-          Showing {publications.length} of {(publicationsData as any[]).length} total publications
+          Showing {publications.length} publications
         </div>
       </div>
     </div>
