@@ -22,17 +22,21 @@ interface Publication {
   journal_name: string;
   date_of_publication: string;
   impact_factor: string;
-  citation_count: number;
+  citation_count?: number | null; // ✅ made optional
 }
 
 export default function JournalPublications() {
   const [publications, setPublications] = useState<Publication[]>([]);
 
   useEffect(() => {
-    // Load data from JSON file
-    const loadedPublications = publicationsData as Publication[];
-    // Take first 50 records for better performance and display
-    setPublications(loadedPublications.slice(0, 50));
+    // Normalize data: ensure citation_count always exists
+    const normalizedPublications = (publicationsData as any[]).map((pub) => ({
+      ...pub,
+      citation_count: pub.citation_count ?? 0,
+    })) as Publication[];
+
+    // Take first 50 records for better performance
+    setPublications(normalizedPublications.slice(0, 50));
   }, []);
 
   return (
@@ -116,7 +120,7 @@ export default function JournalPublications() {
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="text-sm font-medium text-slate-900">
-                        {pub.citation_count || 0}
+                        {pub.citation_count ?? 0}
                       </div>
                     </td>
                   </tr>
@@ -127,7 +131,7 @@ export default function JournalPublications() {
         </div>
 
         <div className="mt-6 text-sm text-slate-500">
-          Showing {publications.length} of {(publicationsData as Publication[]).length} total publications
+          Showing {publications.length} of {(publicationsData as any[]).length} total publications
         </div>
       </div>
     </div>
